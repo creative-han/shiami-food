@@ -62,6 +62,30 @@
                 radial-gradient(#EFE8DC 1.4px, var(--bg-cream) 1.4px);
             background-size: 28px 28px;
             background-position: 0 0, 14px 14px;
+            transition: background-color 0.6s ease;
+        }
+
+        /* 系統外圍背景自動時段色系（與蝦米小鎮同步，內部卡片與文字維持原樣） */
+        body.theme-day {
+            background-color: #FAF6F0;
+            background-image:
+                radial-gradient(#E5DDD0 1.4px, transparent 1.4px),
+                radial-gradient(#EFE8DC 1.4px, #FAF6F0 1.4px);
+        }
+        body.theme-sunset {
+            background-color: #F3C694;
+            background-image:
+                radial-gradient(#DFAA72 1.4px, transparent 1.4px),
+                radial-gradient(#EBB984 1.4px, #F3C694 1.4px);
+        }
+        body.theme-night {
+            background-color: #1E293B;
+            background-image:
+                radial-gradient(#334155 1.4px, transparent 1.4px),
+                radial-gradient(#273549 1.4px, #1E293B 1.4px);
+        }
+        body.theme-night footer {
+            color: #CBD5E1;
         }
 
         .font-hand {
@@ -379,9 +403,13 @@
             inset: 0;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            border-radius: 16px;
-            border: 2.2px solid var(--line-brown);
-            box-shadow: 0 4px 0 #DFD5C6;
+            border-radius: 20px;
+            border: 3px solid var(--line-brown);
+            box-shadow: 0 6px 0 #5C4938;
+        }
+        .tarot-face-center {
+            border-width: 3.2px;
+            box-shadow: 0 7px 0 #5C4938;
         }
         .tarot-face-front { transform: rotateY(180deg); }
 
@@ -582,9 +610,9 @@
 
             <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 relative z-10">
                 <!-- 左側：吉祥物「阿蝦」與「米米」 (手機版精簡橫排不佔版面) -->
-                <div class="flex flex-row items-center gap-2.5 sm:gap-4 text-left w-full sm:w-auto">
+                <div class="flex flex-row items-center gap-2 sm:gap-4 text-left w-full sm:w-auto">
                     <div id="header-mascot-stage" data-action="cycle-mood" title="點我換阿蝦與米米的表情！"
-                         class="relative w-20 h-14 sm:w-40 sm:h-28 flex-shrink-0 cursor-pointer group select-none">
+                         class="relative w-14 h-10 sm:w-40 sm:h-28 flex-shrink-0 cursor-pointer group select-none">
                         <div id="mascot-speech" class="hidden sm:block absolute -top-2 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-white border-2 border-[#5C4938] rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[#5C4938] shadow-sm transition-all">
                             今天想吃什麼好料呢... (點我)
                         </div>
@@ -629,13 +657,13 @@
                         </svg>
                     </div>
 
-                    <div class="min-w-0 flex-1">
+                    <div class="min-w-0 flex-1 overflow-hidden">
                         <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FCE8A6] border-2 border-[#5C4938] text-xs font-bold mb-1">
                             <span>SHIAMI DOULIU FOODIE</span>
                         </div>
-                        <h1 class="font-hand text-2xl sm:text-4xl font-black tracking-wide text-[#5C4938] flex flex-wrap items-center justify-start gap-1.5 sm:gap-2">
+                        <h1 class="font-hand text-lg sm:text-4xl font-black tracking-wide text-[#5C4938] flex flex-col sm:flex-row items-start sm:items-center justify-start gap-0.5 sm:gap-2 leading-tight">
                             <span class="whitespace-nowrap">呷蝦米</span>
-                            <span class="text-[11px] sm:text-base font-bold bg-[#F7A072] text-white px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border-2 border-[#5C4938] shadow-[0_2px_0_#5C4938] whitespace-nowrap">
+                            <span class="text-[9px] sm:text-base font-bold bg-[#F7A072] text-white px-2 sm:px-3 py-0.5 sm:py-1 rounded-full border-[1.5px] sm:border-2 border-[#5C4938] shadow-[0_1.5px_0_#5C4938] sm:shadow-[0_2px_0_#5C4938] whitespace-nowrap leading-none sm:leading-normal">
                                 斗六美食手帳
                             </span>
                         </h1>
@@ -643,10 +671,23 @@
                             阿蝦與米米陪你探索斗六的每一口幸福美味
                         </p>
                     </div>
+
+                    <!-- 手機版精簡操作列：簽到 + 詳細資訊展開鈕 -->
+                    <div class="flex sm:hidden items-center gap-1 flex-shrink-0">
+                        <button type="button" data-action="open-checkin"
+                            class="relative capsule-btn bg-[#F9C5BD] !text-[10px] !py-1 !px-2 whitespace-nowrap">
+                            <span id="m-header-checkin-text">每日簽到</span>
+                            <span id="m-checkin-red-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#E87A64] border-2 border-[#5C4938] animate-bounce"></span>
+                        </button>
+                        <button type="button" id="btn-toggle-mobile-header-detail" data-action="toggle-mobile-header-detail"
+                            class="capsule-btn bg-[#FFF9E6] !text-[10px] !py-1 !px-2 whitespace-nowrap">
+                            <span>詳細 ▾</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- 右側：蝦米幣、每日簽到、新增店家與同步狀態 -->
-                <div class="flex flex-col sm:items-end gap-1.5 sm:gap-2.5 self-stretch sm:self-auto">
+                <!-- 右側：蝦米幣、每日簽到、新增店家與同步狀態 (桌機版常駐顯示) -->
+                <div class="hidden sm:flex flex-col sm:items-end gap-1.5 sm:gap-2.5 self-stretch sm:self-auto">
                     <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2">
                         <div class="relative">
                             <button type="button" data-action="open-checkin" title="點擊查看蝦米幣與每日簽到集點卡"
@@ -707,6 +748,46 @@
                             <span>手動選出發點</span>
                         </button>
                     </div>
+                </div>
+            </div>
+
+            <!-- 手機版頁首詳細資訊展開面板 -->
+            <div id="mobile-header-detail-panel" class="hidden sm:hidden mt-2.5 pt-2.5 border-t-2 border-dashed border-[#DFD5C6] space-y-2 relative z-10">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-action="open-checkin"
+                        class="sumikko-card-sm bg-[#FFF9E6] px-3 py-1.5 flex items-center gap-1.5 text-xs font-black text-[#5C4938] flex-shrink-0">
+                        <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="11" fill="#FCE8A6" stroke="#5C4938" stroke-width="2.2"/>
+                            <circle cx="14" cy="14" r="7.5" fill="#F3D39A" stroke="#D9B472" stroke-width="1.3"/>
+                        </svg>
+                        <span>蝦米幣</span>
+                        <span id="m-detail-coin-balance" class="text-sm font-black text-[#E87A64]">0</span>
+                    </button>
+                    <div class="sumikko-card-sm bg-[#EAF6EE] px-2.5 py-1.5 text-[11px] font-bold text-[#5C4938] truncate flex-1 text-center">
+                        <span id="m-detail-sync-text">同步狀態確認中...</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-action="locate-user"
+                        class="px-2.5 py-1 rounded-full bg-white border-2 border-[#5C4938] text-[11px] font-extrabold text-[#5C4938] flex items-center gap-1 shadow-[0_2px_0_#DFD5C6] whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 18C13.5 14 16 11 16 7.5C16 4.2 13.3 1.5 10 1.5C6.7 1.5 4 4.2 4 7.5C4 11 6.5 14 10 18Z" fill="#F9C5BD" stroke="#5C4938" stroke-width="1.8"/>
+                            <circle cx="10" cy="7.5" r="2" fill="#5C4938"/>
+                        </svg>
+                        <span id="m-detail-loc-label">點我定位「我的所在地」</span>
+                    </button>
+                    <button type="button" data-action="open-location-picker"
+                        class="px-2.5 py-1 rounded-full bg-[#FFF9E6] border-2 border-[#5C4938] text-[11px] font-extrabold text-[#5C4938] shadow-[0_2px_0_#DFD5C6] whitespace-nowrap">
+                        手動選出發點
+                    </button>
+                    <button type="button" data-action="open-add-store"
+                        class="px-2.5 py-1 rounded-full bg-[#A8D8B9] border-2 border-[#5C4938] text-[11px] font-extrabold text-[#5C4938] shadow-[0_2px_0_#DFD5C6] whitespace-nowrap">
+                        + 新增私房店
+                    </button>
+                </div>
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#857262] pt-0.5">
+                    <span id="m-detail-theme-status">介面時段：自動偵測中</span>
+                    <span class="text-[10px]">隨時間自動切換</span>
                 </div>
             </div>
 
@@ -1135,61 +1216,81 @@
                             </button>
                         </div>
 
-                        <!-- 舞台 3：命運塔羅牌 (3 張可點擊翻牌) -->
-                        <div id="draw-stage-tarot" class="hidden w-full flex flex-col items-center justify-center py-2">
-                            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full max-w-md px-1" id="tarot-cards-row">
-                                <!-- 卡片 0 -->
-                                <button type="button" data-action="pick-tarot" data-index="0" class="tarot-scene h-48 sm:h-56 w-full cursor-pointer group focus:outline-none">
-                                    <div id="tarot-card-0" class="tarot-card-inner group-hover:-translate-y-1.5 transition-transform">
-                                        <div class="tarot-face bg-[#FFF9E6] p-2 flex flex-col items-center justify-between">
-                                            <div class="w-full h-full rounded-xl border-2 border-dashed border-[#5C4938] bg-[#D9C8EC]/55 flex flex-col items-center justify-center gap-2 p-2">
-                                                <span class="text-[10px] font-black text-[#5C4938]">I · 命運之牌</span>
-                                                <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
-                                                    <circle cx="24" cy="24" r="16" fill="#FFFFFF" stroke="#5C4938" stroke-width="2"/>
-                                                    <path d="M24 11L27 19L35 22L27 25L24 33L21 25L13 22L21 19L24 11Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- 舞台 3：阿蝦命運塔羅牌 (3 張手繪斜排卡面＋3D 翻牌互動) -->
+                        <div id="draw-stage-tarot" class="hidden w-full flex flex-col items-center justify-center py-2 sm:py-3">
+                            <div class="flex items-center justify-center gap-1.5 sm:gap-5 py-3 sm:py-4 px-1 max-w-full" id="tarot-cards-row">
+                                <!-- 卡片 0：I. 飯糰月 -->
+                                <button type="button" data-action="pick-tarot" data-index="0" class="tarot-scene block p-0 border-0 bg-transparent w-[78px] h-[132px] sm:w-[132px] sm:h-[208px] -rotate-3 sm:-rotate-6 flex-shrink-0 cursor-pointer group focus:outline-none transition-transform duration-200 hover:-translate-y-2.5">
+                                    <div id="tarot-card-0" class="tarot-card-inner">
+                                        <div class="tarot-face bg-[#BBE2F2] p-1.5 sm:p-2.5 flex flex-col items-center justify-between">
+                                            <div class="w-full h-full rounded-[11px] sm:rounded-[14px] border-2 sm:border-[2.5px] border-dashed border-[#5C4938] bg-[#FFFDF9] flex flex-col items-center justify-between py-1.5 sm:py-3 px-0.5 sm:px-1">
+                                                <span class="text-[9.5px] sm:text-sm font-black text-[#5C4938] whitespace-nowrap tracking-tight">I. 飯糰月</span>
+                                                <svg viewBox="0 0 56 56" class="w-11 h-11 sm:w-[72px] sm:h-[72px]">
+                                                    <path d="M28 8C40 8 48 24 46 38C44 46 36 48 28 48C20 48 12 46 10 38C8 24 16 8 28 8Z" fill="#FFFFFF" stroke="#5C4938" stroke-width="2.6"/>
+                                                    <circle cx="28" cy="14.5" r="3.6" fill="#E87A64" stroke="#5C4938" stroke-width="1.8"/>
+                                                    <rect x="20" y="36" width="16" height="11" rx="2" fill="#5C4938"/>
+                                                    <circle cx="21" cy="27" r="2.2" fill="#5C4938"/>
+                                                    <circle cx="35" cy="27" r="2.2" fill="#5C4938"/>
+                                                    <path d="M26 28.5H30" stroke="#5C4938" stroke-width="2" stroke-linecap="round"/>
+                                                    <ellipse cx="16.5" cy="30" rx="3.4" ry="1.8" fill="#F9C5BD"/>
+                                                    <ellipse cx="39.5" cy="30" rx="3.4" ry="1.8" fill="#F9C5BD"/>
                                                 </svg>
-                                                <span class="px-2 py-0.5 rounded-full bg-white border border-[#5C4938] text-[10px] font-black">點我翻牌</span>
+                                                <span class="text-[9px] sm:text-xs font-black text-[#857262] whitespace-nowrap">暖胃安神</span>
                                             </div>
                                         </div>
-                                        <div id="tarot-front-0" class="tarot-face tarot-face-front bg-[#FFFDF9] p-2 flex flex-col items-center justify-center text-center"></div>
+                                        <div id="tarot-front-0" class="tarot-face tarot-face-front bg-[#BBE2F2] p-1.5 sm:p-2.5 flex flex-col items-center justify-center text-center"></div>
                                     </div>
                                 </button>
-                                <!-- 卡片 1 -->
-                                <button type="button" data-action="pick-tarot" data-index="1" class="tarot-scene h-48 sm:h-56 w-full cursor-pointer group focus:outline-none">
-                                    <div id="tarot-card-1" class="tarot-card-inner group-hover:-translate-y-1.5 transition-transform">
-                                        <div class="tarot-face bg-[#FFF9E6] p-2 flex flex-col items-center justify-between">
-                                            <div class="w-full h-full rounded-xl border-2 border-dashed border-[#5C4938] bg-[#F9C5BD]/60 flex flex-col items-center justify-center gap-2 p-2">
-                                                <span class="text-[10px] font-black text-[#5C4938]">II · 太陽之牌</span>
-                                                <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
-                                                    <circle cx="24" cy="24" r="14" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/>
-                                                    <circle cx="19" cy="23" r="1.8" fill="#5C4938"/><circle cx="29" cy="23" r="1.8" fill="#5C4938"/>
-                                                    <path d="M21.5 26Q24 28.5 26.5 26" stroke="#5C4938" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                                <!-- 卡片 1：★ 命運炸蝦 ★ -->
+                                <button type="button" data-action="pick-tarot" data-index="1" class="tarot-scene block p-0 border-0 bg-transparent w-[92px] h-[150px] sm:w-[152px] sm:h-[232px] z-10 -translate-y-2 sm:-translate-y-2.5 flex-shrink-0 cursor-pointer group focus:outline-none transition-transform duration-200 hover:-translate-y-5">
+                                    <div id="tarot-card-1" class="tarot-card-inner">
+                                        <div class="tarot-face tarot-face-center bg-[#FCE8A6] p-1.5 sm:p-2.5 flex flex-col items-center justify-between">
+                                            <div class="w-full h-full rounded-[11px] sm:rounded-[14px] border-2 sm:border-[2.5px] border-dashed border-[#5C4938] bg-[#FFFDF9] flex flex-col items-center justify-between py-1.5 sm:py-3 px-0.5 sm:px-1">
+                                                <span class="text-[9.5px] sm:text-sm font-black text-[#E87A64] whitespace-nowrap tracking-tight">★ 命運炸蝦 ★</span>
+                                                <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-20 sm:h-20">
+                                                    <path d="M22 14C18 6 25 4 29 10C32 4 39 5 37 12C43 7 47 14 40 18Z" fill="#E87A64" stroke="#5C4938" stroke-width="2.4" stroke-linejoin="round"/>
+                                                    <path d="M16 20C11 28 13 44 21 49C28 53 36 53 43 49C51 44 53 28 48 20C41 15 23 15 16 20Z" fill="#F3D39A" stroke="#5C4938" stroke-width="2.8"/>
+                                                    <circle cx="24" cy="33" r="2.4" fill="#5C4938"/>
+                                                    <circle cx="40" cy="33" r="2.4" fill="#5C4938"/>
+                                                    <path d="M29 34.5Q30.7 37.2 32.4 34.5Q34.1 37.2 35.8 34.5" stroke="#5C4938" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                                    <ellipse cx="19.5" cy="36.8" rx="3.6" ry="2" fill="#F59B90"/>
+                                                    <ellipse cx="44.5" cy="36.8" rx="3.6" ry="2" fill="#F59B90"/>
                                                 </svg>
-                                                <span class="px-2 py-0.5 rounded-full bg-white border border-[#5C4938] text-[10px] font-black">點我翻牌</span>
+                                                <span class="px-2 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-[#FCE8A6] border-[1.5px] sm:border-2 border-[#5C4938] text-[9px] sm:text-xs font-black text-[#5C4938] whitespace-nowrap">點擊翻牌</span>
                                             </div>
                                         </div>
-                                        <div id="tarot-front-1" class="tarot-face tarot-face-front bg-[#FFFDF9] p-2 flex flex-col items-center justify-center text-center"></div>
+                                        <div id="tarot-front-1" class="tarot-face tarot-face-center tarot-face-front bg-[#FCE8A6] p-1.5 sm:p-2.5 flex flex-col items-center justify-center text-center"></div>
                                     </div>
                                 </button>
-                                <!-- 卡片 2 -->
-                                <button type="button" data-action="pick-tarot" data-index="2" class="tarot-scene h-48 sm:h-56 w-full cursor-pointer group focus:outline-none">
-                                    <div id="tarot-card-2" class="tarot-card-inner group-hover:-translate-y-1.5 transition-transform">
-                                        <div class="tarot-face bg-[#FFF9E6] p-2 flex flex-col items-center justify-between">
-                                            <div class="w-full h-full rounded-xl border-2 border-dashed border-[#5C4938] bg-[#A8D8B9]/60 flex flex-col items-center justify-center gap-2 p-2">
-                                                <span class="text-[10px] font-black text-[#5C4938]">III · 飽足之牌</span>
-                                                <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
-                                                    <path d="M24 10C34 10 40 22 38 33C36 38 30 40 24 40C18 40 12 38 10 33C8 22 14 10 24 10Z" fill="#FFFFFF" stroke="#5C4938" stroke-width="2"/>
-                                                    <rect x="17" y="30" width="14" height="9" rx="2" fill="#5C4938"/>
-                                                    <circle cx="19" cy="23" r="1.7" fill="#5C4938"/><circle cx="29" cy="23" r="1.7" fill="#5C4938"/>
+                                <!-- 卡片 2：II. 珍珠星 -->
+                                <button type="button" data-action="pick-tarot" data-index="2" class="tarot-scene block p-0 border-0 bg-transparent w-[78px] h-[132px] sm:w-[132px] sm:h-[208px] rotate-3 sm:rotate-6 flex-shrink-0 cursor-pointer group focus:outline-none transition-transform duration-200 hover:-translate-y-2.5">
+                                    <div id="tarot-card-2" class="tarot-card-inner">
+                                        <div class="tarot-face bg-[#F9C5BD] p-1.5 sm:p-2.5 flex flex-col items-center justify-between">
+                                            <div class="w-full h-full rounded-[11px] sm:rounded-[14px] border-2 sm:border-[2.5px] border-dashed border-[#5C4938] bg-[#FFFDF9] flex flex-col items-center justify-between py-1.5 sm:py-3 px-0.5 sm:px-1">
+                                                <span class="text-[9.5px] sm:text-sm font-black text-[#5C4938] whitespace-nowrap tracking-tight">II. 珍珠星</span>
+                                                <svg viewBox="0 0 56 56" class="w-11 h-11 sm:w-[72px] sm:h-[72px]">
+                                                    <circle cx="28" cy="30" r="18" fill="#F9C5BD" stroke="#5C4938" stroke-width="2.6"/>
+                                                    <ellipse cx="22" cy="21" rx="4.8" ry="2.4" transform="rotate(-20 22 21)" fill="#FFFFFF" opacity="0.8"/>
+                                                    <circle cx="21" cy="30" r="2.2" fill="#5C4938"/>
+                                                    <circle cx="35" cy="30" r="2.2" fill="#5C4938"/>
+                                                    <circle cx="28" cy="32" r="2.2" fill="#E87A64"/>
+                                                    <ellipse cx="16.5" cy="33.5" rx="2.8" ry="1.5" fill="#E87A64" opacity="0.45"/>
+                                                    <ellipse cx="39.5" cy="33.5" rx="2.8" ry="1.5" fill="#E87A64" opacity="0.45"/>
                                                 </svg>
-                                                <span class="px-2 py-0.5 rounded-full bg-white border border-[#5C4938] text-[10px] font-black">點我翻牌</span>
+                                                <span class="text-[9px] sm:text-xs font-black text-[#857262] whitespace-nowrap">甜蜜驚喜</span>
                                             </div>
                                         </div>
-                                        <div id="tarot-front-2" class="tarot-face tarot-face-front bg-[#FFFDF9] p-2 flex flex-col items-center justify-center text-center"></div>
+                                        <div id="tarot-front-2" class="tarot-face tarot-face-front bg-[#F9C5BD] p-1.5 sm:p-2.5 flex flex-col items-center justify-center text-center"></div>
                                     </div>
                                 </button>
                             </div>
-                            <p id="tarot-hint-caption" class="mt-3 text-xs font-bold text-[#857262]">憑直覺點選上方任一張塔羅牌，或按下方按鈕隨機洗牌翻開</p>
+                            <div class="mt-2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FCE8A6] border-[2.5px] border-[#5C4938] shadow-[0_3px_0_#5C4938]">
+                                <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none">
+                                    <rect x="4" y="3" width="16" height="18" rx="3" fill="#FFFDF9" stroke="#5C4938" stroke-width="2"/>
+                                    <path d="M12 7L13.4 10.6L17 12L13.4 13.4L12 17L10.6 13.4L7 12L10.6 10.6L12 7Z" fill="#E87A64" stroke="#5C4938" stroke-width="1.2" stroke-linejoin="round"/>
+                                </svg>
+                                <span id="tarot-hint-caption" class="text-xs sm:text-sm font-black text-[#5C4938] whitespace-nowrap">阿蝦命運塔羅牌（點我翻牌）</span>
+                            </div>
                         </div>
 
                         <!-- 舞台 4：烏龜殼卜卦 -->
@@ -1923,9 +2024,17 @@
                     <rect x="17" y="31" width="14" height="11" rx="2" fill="#5C4938"/>
                     <circle cx="17" cy="23" r="1.8" fill="#5C4938"/><circle cx="31" cy="23" r="1.8" fill="#5C4938"/>
                 </svg>
-                <div>
+                <div class="min-w-0 flex-1 pr-14">
                     <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#FCE8A6] border border-[#5C4938]">蝦米私房美食手帳</span>
-                    <h3 id="modal-store-name" class="font-hand text-2xl font-black text-[#5C4938] mt-0.5">店家名稱</h3>
+                    <h3 id="modal-store-name" class="font-hand text-xl sm:text-2xl font-black text-[#5C4938] mt-0.5 break-words">店家名稱</h3>
+                </div>
+                <div id="modal-stamp-graphic" class="hidden stamp-badge absolute top-3 right-14 z-10 pointer-events-none select-none">
+                    <svg class="w-16 h-16 sm:w-[74px] sm:h-[74px]" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="40" r="34" fill="#FFFDF9" fill-opacity="0.94" stroke="#D9534F" stroke-width="3" stroke-dasharray="6 3"/>
+                        <circle cx="40" cy="40" r="28" fill="none" stroke="#D9534F" stroke-width="1.2" stroke-opacity="0.55"/>
+                        <text x="40" y="36" text-anchor="middle" fill="#D9534F" font-size="13" font-weight="900">完食認證</text>
+                        <text x="40" y="52" text-anchor="middle" fill="#D9534F" font-size="10" font-weight="900">呷蝦米蓋章</text>
+                    </svg>
                 </div>
             </div>
 
@@ -2238,13 +2347,13 @@
     </nav>
 
     <!-- 輕量提示氣泡 Toast -->
-    <div id="sumikko-toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
-        <div class="sumikko-card-sm bg-[#5C4938] text-[#FAF6F0] px-4 py-2.5 flex items-center gap-2.5 shadow-lg">
+    <div id="sumikko-toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4 w-max max-w-[calc(100vw-2rem)] sm:max-w-lg">
+        <div class="sumikko-card-sm bg-[#5C4938] text-[#FAF6F0] px-3.5 sm:px-4 py-2 sm:py-2.5 flex items-center gap-2 shadow-lg max-w-full">
             <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 20 20" fill="none">
                 <circle cx="10" cy="10" r="8" fill="#FCE8A6"/>
                 <circle cx="7.5" cy="10" r="1.2" fill="#5C4938"/><circle cx="12.5" cy="10" r="1.2" fill="#5C4938"/>
             </svg>
-            <span id="sumikko-toast-text" class="text-xs sm:text-sm font-black whitespace-nowrap">提示訊息</span>
+            <span id="sumikko-toast-text" class="text-xs sm:text-sm font-black whitespace-normal break-words leading-snug text-left">提示訊息</span>
         </div>
     </div>
 
@@ -2369,7 +2478,7 @@
             TOWN_DRAW_TOOLS: Object.freeze([
                 { id: 'wheel', name: '幸運轉盤', cost: 0, desc: '預設的 6 格阿蝦米米盲盒轉盤，經典又療癒！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><circle cx="24" cy="24" r="18" fill="#F9C5BD" stroke="#5C4938" stroke-width="2.2"/><path d="M24 6V42M6 24H42" stroke="#5C4938" stroke-width="1.8"/><circle cx="24" cy="24" r="6" fill="#FFFFFF" stroke="#5C4938" stroke-width="2"/></svg>' },
                 { id: 'crystal', name: '魔法水晶球', cost: 100, desc: '輕撫粉彩星雲水晶球，讓阿蝦占卜師預見今日美食！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><circle cx="24" cy="21" r="14" fill="#D9C8EC" stroke="#5C4938" stroke-width="2.2"/><path d="M18 16C19.5 13.5 22 12.5 25 13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><path d="M14 35H34L31 41H17L14 35Z" fill="#F3D39A" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg>' },
-                { id: 'tarot', name: '命運塔羅牌', cost: 120, desc: '三選一 3D 翻牌互動，憑直覺翻出今天的命運餐廳！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><rect x="11" y="7" width="26" height="34" rx="5" fill="#FCE8A6" stroke="#5C4938" stroke-width="2.2"/><path d="M24 14L26.8 20.2L33 23L26.8 25.8L24 32L21.2 25.8L15 23L21.2 20.2L24 14Z" fill="#FFFFFF" stroke="#5C4938" stroke-width="1.8" stroke-linejoin="round"/></svg>' },
+                { id: 'tarot', name: '阿蝦命運塔羅牌', cost: 120, desc: '三張角色手繪金邊塔羅牌組，支援 3D 翻牌揭示命定餐廳！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><rect x="7" y="10" width="18" height="28" rx="4" transform="rotate(-12 7 10)" fill="#BBE2F2" stroke="#5C4938" stroke-width="2"/><rect x="22" y="9" width="18" height="28" rx="4" transform="rotate(12 22 9)" fill="#F9C5BD" stroke="#5C4938" stroke-width="2"/><rect x="14" y="6" width="20" height="32" rx="4.5" fill="#FCE8A6" stroke="#5C4938" stroke-width="2.2"/><rect x="16.5" y="8.5" width="15" height="27" rx="3" fill="#FFFDF9" stroke="#5C4938" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M20 18C18 15 22 15 24 17C26 15 30 15 28 18Z" fill="#E87A64" stroke="#5C4938" stroke-width="1.2"/><circle cx="24" cy="24" r="5.5" fill="#F3D39A" stroke="#5C4938" stroke-width="1.6"/><circle cx="22" cy="23.5" r="1" fill="#5C4938"/><circle cx="26" cy="23.5" r="1" fill="#5C4938"/></svg>' },
                 { id: 'turtle', name: '烏龜殼卜卦', cost: 150, desc: '搖動呆萌小烏龜殼擲出三枚古銅錢，誠心卜出大吉食卦！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><circle cx="24" cy="10" r="5" fill="#A8D8B9" stroke="#5C4938" stroke-width="2"/><ellipse cx="24" cy="27" rx="13" ry="14" fill="#F3D39A" stroke="#5C4938" stroke-width="2.2"/><polygon points="24,19 30,23 30,31 24,35 18,31 18,23" fill="#FCE8A6" stroke="#5C4938" stroke-width="1.8"/></svg>' }
             ]),
 
@@ -3937,7 +4046,7 @@
                     if (card) card.classList.remove('flipped', 'tarot-shuffling');
                 }
                 const cap = document.getElementById('tarot-hint-caption');
-                if (cap) cap.textContent = '憑直覺點選上方任一張塔羅牌，或按下方按鈕隨機洗牌翻開';
+                if (cap) cap.textContent = '阿蝦命運塔羅牌（點我翻牌）';
             }
 
             startSpin(tarotCardIndex = null) {
@@ -4064,9 +4173,11 @@
                     const front = document.getElementById(`tarot-front-${targetIdx}`);
                     if (front) {
                         front.innerHTML = `
-                            <span class="px-2 py-0.5 rounded-full bg-[#FCE8A6] border border-[#5C4938] text-[10px] font-black mb-1.5">${FormatUtils.escapeHtml(arcana.name)}</span>
-                            <div class="font-hand text-sm sm:text-base font-black text-[#5C4938] leading-snug px-1">${FormatUtils.escapeHtml(picked.name)}</div>
-                            <span class="mt-2 text-[10px] font-bold text-[#857262]">${FormatUtils.escapeHtml(picked.type)} · ~${picked.priceLevel}元</span>
+                            <div class="w-full h-full rounded-[14px] border-[2.5px] border-dashed border-[#5C4938] bg-[#FFFDF9] flex flex-col items-center justify-between py-2 sm:py-3 px-1.5 text-center">
+                                <span class="px-2 py-0.5 rounded-full bg-[#FCE8A6] border border-[#5C4938] text-[9px] sm:text-[10px] font-black text-[#5C4938] leading-tight">${FormatUtils.escapeHtml(arcana.name)}</span>
+                                <div class="font-hand text-xs sm:text-sm font-black text-[#5C4938] leading-snug px-0.5 line-clamp-3">${FormatUtils.escapeHtml(picked.name)}</div>
+                                <span class="text-[9px] sm:text-[10px] font-black text-[#857262] whitespace-nowrap">${FormatUtils.escapeHtml(picked.type)} · ~${picked.priceLevel}元</span>
+                            </div>
                         `;
                     }
                     document.getElementById(`tarot-card-${targetIdx}`)?.classList.add('flipped');
@@ -5027,7 +5138,16 @@
                         const safe = FormatUtils.escapeHtml(s.name);
                         return `
                             <div class="sumikko-card-sm ${rev.stamped ? 'bg-[#FFFDF7]' : 'bg-white opacity-90'} p-4 relative overflow-hidden flex flex-col justify-between gap-3">
-                                <div>
+                                ${rev.stamped ? `
+                                <div class="stamp-badge absolute top-2 right-2 z-10 pointer-events-none select-none">
+                                    <svg class="w-16 h-16 sm:w-[68px] sm:h-[68px]" viewBox="0 0 80 80" fill="none">
+                                        <circle cx="40" cy="40" r="34" fill="#FFFDF9" fill-opacity="0.92" stroke="#D9534F" stroke-width="3" stroke-dasharray="6 3"/>
+                                        <circle cx="40" cy="40" r="28" fill="none" stroke="#D9534F" stroke-width="1.2" stroke-opacity="0.55"/>
+                                        <text x="40" y="36" text-anchor="middle" fill="#D9534F" font-size="13" font-weight="900">完食認證</text>
+                                        <text x="40" y="52" text-anchor="middle" fill="#D9534F" font-size="10" font-weight="900">呷蝦米蓋章</text>
+                                    </svg>
+                                </div>` : ''}
+                                <div class="${rev.stamped ? 'pr-16' : ''}">
                                     <div class="flex items-center gap-1.5 mb-1 flex-wrap">
                                         <span class="px-2 py-0.5 rounded-full bg-[#FAF6F0] border border-[#5C4938] text-[11px] font-black">${FormatUtils.escapeHtml(s.type)}</span>
                                         <span class="px-2 py-0.5 rounded-full bg-[#FAF6F0] border border-[#5C4938] text-[11px] font-black">~${s.priceLevel}元</span>
@@ -5176,6 +5296,10 @@
                 document.getElementById('modal-stamp-status').textContent = d.stamped ? '已蓋上完食認證章！' : '尚未蓋章';
                 document.getElementById('modal-stamp-pill').textContent = d.stamped ? '已完食' : '點我蓋章';
                 document.getElementById('modal-stamp-pill').className = `px-2.5 py-1 rounded-full text-xs font-black border-2 border-[#5C4938] ${d.stamped ? 'bg-[#A8D8B9]' : 'bg-[#FAF6F0]'}`;
+                const modalStampGraphic = document.getElementById('modal-stamp-graphic');
+                if (modalStampGraphic) {
+                    modalStampGraphic.classList.toggle('hidden', !d.stamped);
+                }
 
                 document.getElementById('modal-fav-status').textContent = d.fav ? '已收進口袋名單' : '未收藏';
                 document.getElementById('modal-fav-pill').textContent = d.fav ? '已收藏' : '加入口袋';
@@ -5550,17 +5674,61 @@
                 this.moodIdx = 0;
             }
 
+            applySystemTimeTheme() {
+                const mode = TimeUtils.getTownAtmosphere(new Date());
+                document.body.classList.remove('theme-day', 'theme-sunset', 'theme-night');
+                document.body.classList.add(`theme-${mode}`);
+                const themeLabels = { day: '米黃白天', sunset: '焦糖夕陽', night: '深藍夜晚' };
+                const themeEl = document.getElementById('m-detail-theme-status');
+                if (themeEl) themeEl.textContent = `介面時段：自動 · ${themeLabels[mode] || '米黃白天'}`;
+            }
+
+            syncMobileHeaderSummary() {
+                const coinText = document.getElementById('header-coin-balance')?.textContent || '0';
+                const syncText = document.getElementById('sync-status')?.textContent?.trim() || '同步狀態確認中...';
+                const checkinText = document.getElementById('header-checkin-btn-text')?.textContent || '每日簽到';
+                const hasRedDot = !document.getElementById('checkin-red-dot')?.classList.contains('hidden');
+                const locLabel = document.getElementById('loc-status-label')?.textContent || '點我定位「我的所在地」';
+
+                const mCoin = document.getElementById('m-detail-coin-balance');
+                const mSync = document.getElementById('m-detail-sync-text');
+                const mCheckin = document.getElementById('m-header-checkin-text');
+                const mDot = document.getElementById('m-checkin-red-dot');
+                const mLoc = document.getElementById('m-detail-loc-label');
+
+                if (mCoin) mCoin.textContent = coinText;
+                if (mSync) mSync.textContent = syncText;
+                if (mCheckin) mCheckin.textContent = checkinText;
+                if (mDot) mDot.classList.toggle('hidden', !hasRedDot);
+                if (mLoc) mLoc.textContent = locLabel;
+            }
+
+            toggleMobileHeaderDetail() {
+                const btn = document.getElementById('btn-toggle-mobile-header-detail');
+                const panel = document.getElementById('mobile-header-detail-panel');
+                if (!btn || !panel) return;
+                const isHidden = panel.classList.toggle('hidden');
+                const span = btn.querySelector('span');
+                if (span) span.textContent = isHidden ? '詳細 ▾' : '收合 ▴';
+                this.syncMobileHeaderSummary();
+            }
+
             async init() {
                 this.bindGlobalEvents();
                 this.syncAllUI();
+                this.applySystemTimeTheme();
                 this.mapCtrl.applyAtmosphereUI();
                 clearInterval(this.atmosphereTimer);
-                this.atmosphereTimer = setInterval(() => this.mapCtrl.applyAtmosphereUI(), 60000);
+                this.atmosphereTimer = setInterval(() => {
+                    this.applySystemTimeTheme();
+                    this.mapCtrl.applyAtmosphereUI();
+                }, 60000);
 
                 const { isFallback, count } = await this.repo.loadAll();
                 const statusDiv = document.getElementById('sync-status');
                 statusDiv.className = 'sumikko-card-sm px-3.5 py-1.5 bg-[#EAF6EE] flex items-center gap-2 text-xs font-black justify-center';
                 statusDiv.innerHTML = `${TemplateHelpers.miniIcon('check')}<span>${isFallback ? `已備妥 ${count} 間斗六美食清單` : `已同步 ${count} 間斗六美食！`}</span>`;
+                this.syncMobileHeaderSummary();
 
                 document.getElementById('btn-draw').disabled = false;
                 document.getElementById('wheel-center-btn').disabled = false;
@@ -5622,6 +5790,7 @@
                 this.syncEconomyUI();
                 this.refreshFilterMetrics();
                 this.wheelCtrl.syncDrawModeLocksUI();
+                this.syncMobileHeaderSummary();
 
                 const favLen = this.userState.favorites.length;
                 document.getElementById('nav-pocket-badge').textContent = String(favLen);
@@ -5807,6 +5976,7 @@
                     case 'spin-wheel': this.wheelCtrl.startSpin(); break;
                     case 'switch-draw-mode': this.wheelCtrl.switchDrawMode(el.dataset.mode); break;
                     case 'pick-tarot': this.wheelCtrl.startSpin(Number(el.dataset.index)); break;
+                    case 'toggle-mobile-header-detail': this.toggleMobileHeaderDetail(); break;
                     case 'toggle-mobile-filters': {
                         const body = document.getElementById('filter-panel-body');
                         if (!body) break;
