@@ -657,13 +657,13 @@
                         </svg>
                     </div>
 
-                    <div class="min-w-0 flex-1 overflow-hidden">
+                    <div class="min-w-0 flex-1 py-0.5">
                         <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FCE8A6] border-2 border-[#5C4938] text-xs font-bold mb-1">
                             <span>SHIAMI DOULIU FOODIE</span>
                         </div>
                         <h1 class="font-hand text-lg sm:text-4xl font-black tracking-wide text-[#5C4938] flex flex-col sm:flex-row items-start sm:items-center justify-start gap-0.5 sm:gap-2 leading-tight">
                             <span class="whitespace-nowrap">呷蝦米</span>
-                            <span class="text-[9px] sm:text-base font-bold bg-[#F7A072] text-white px-2 sm:px-3 py-0.5 sm:py-1 rounded-full border-[1.5px] sm:border-2 border-[#5C4938] shadow-[0_1.5px_0_#5C4938] sm:shadow-[0_2px_0_#5C4938] whitespace-nowrap leading-none sm:leading-normal">
+                            <span class="inline-block text-[9px] sm:text-base font-bold bg-[#F7A072] text-white px-2 sm:px-3 py-[3px] sm:py-1 rounded-full border-[1.5px] sm:border-2 border-[#5C4938] shadow-[0_1.5px_0_#5C4938] sm:shadow-[0_2px_0_#5C4938] whitespace-nowrap leading-tight sm:leading-normal mb-0.5 sm:mb-0">
                                 斗六美食手帳
                             </span>
                         </h1>
@@ -850,14 +850,21 @@
             <!-- 左欄：條件篩選面板 (手機版可一鍵收合，減少滑動雜亂感；電腦版維持展開) -->
             <section class="lg:col-span-5 sumikko-card p-4 sm:p-6 bg-white">
                 <div class="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 sm:mb-4 sm:border-b-2 sm:border-dashed sm:border-[#EAE2D6]">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 28 28" fill="none">
-                            <path d="M6 9H22V18C22 22 18.5 24 14 24C9.5 24 6 22 6 18V9Z" fill="#A8D8B9" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/>
-                            <path d="M9 9V7C9 5.5 19 5.5 19 7V9" stroke="#5C4938" stroke-width="1.8"/>
-                            <circle cx="11.5" cy="16" r="1.3" fill="#5C4938"/><circle cx="16.5" cy="16" r="1.3" fill="#5C4938"/>
-                            <path d="M13.2 16.8H14.8" stroke="#5C4938" stroke-width="1.4" stroke-linecap="round"/>
-                        </svg>
-                        <h2 class="text-sm sm:text-lg font-black truncate">挑選覓食條件</h2>
+                    <div class="relative flex items-center min-w-0">
+                        <button type="button" data-action="show-filter-title-tip" title="挑選覓食條件"
+                            class="flex items-center gap-2 min-w-0 text-left cursor-pointer focus:outline-none group">
+                            <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 28 28" fill="none">
+                                <path d="M6 9H22V18C22 22 18.5 24 14 24C9.5 24 6 22 6 18V9Z" fill="#A8D8B9" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M9 9V7C9 5.5 19 5.5 19 7V9" stroke="#5C4938" stroke-width="1.8"/>
+                                <circle cx="11.5" cy="16" r="1.3" fill="#5C4938"/><circle cx="16.5" cy="16" r="1.3" fill="#5C4938"/>
+                                <path d="M13.2 16.8H14.8" stroke="#5C4938" stroke-width="1.4" stroke-linecap="round"/>
+                            </svg>
+                            <h2 class="text-sm sm:text-lg font-black truncate">挑選覓食條件</h2>
+                        </button>
+                        <div id="filter-title-tooltip" role="tooltip"
+                            class="pointer-events-none opacity-0 translate-y-1 transition-all duration-200 absolute -top-9 left-0 z-30 whitespace-nowrap px-2.5 py-1 rounded-full bg-[#FFFDF9]/95 border border-[#C9B9A6] text-[11px] font-bold text-[#5C4938]/85 shadow-sm">
+                            挑選覓食條件
+                        </div>
                     </div>
                     <div class="flex items-center gap-1.5 flex-shrink-0">
                         <div id="match-count-badge" class="px-2.5 sm:px-3 py-1 rounded-full bg-[#FAF6F0] border-2 border-[#5C4938] text-[11px] sm:text-xs font-extrabold text-[#5C4938] whitespace-nowrap">
@@ -5703,6 +5710,24 @@
                 if (mLoc) mLoc.textContent = locLabel;
             }
 
+            showFilterTitleTooltip() {
+                const tip = document.getElementById('filter-title-tooltip');
+                if (!tip) return;
+                clearTimeout(this.filterTipTimer);
+                const isShowing = tip.classList.contains('opacity-100');
+                if (isShowing) {
+                    tip.classList.remove('opacity-100', 'translate-y-0');
+                    tip.classList.add('opacity-0', 'translate-y-1');
+                    return;
+                }
+                tip.classList.remove('opacity-0', 'translate-y-1');
+                tip.classList.add('opacity-100', 'translate-y-0');
+                this.filterTipTimer = setTimeout(() => {
+                    tip.classList.remove('opacity-100', 'translate-y-0');
+                    tip.classList.add('opacity-0', 'translate-y-1');
+                }, 2200);
+            }
+
             toggleMobileHeaderDetail() {
                 const btn = document.getElementById('btn-toggle-mobile-header-detail');
                 const panel = document.getElementById('mobile-header-detail-panel');
@@ -5977,6 +6002,7 @@
                     case 'switch-draw-mode': this.wheelCtrl.switchDrawMode(el.dataset.mode); break;
                     case 'pick-tarot': this.wheelCtrl.startSpin(Number(el.dataset.index)); break;
                     case 'toggle-mobile-header-detail': this.toggleMobileHeaderDetail(); break;
+                    case 'show-filter-title-tip': this.showFilterTitleTooltip(); break;
                     case 'toggle-mobile-filters': {
                         const body = document.getElementById('filter-panel-body');
                         if (!body) break;
